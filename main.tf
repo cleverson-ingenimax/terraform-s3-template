@@ -1,3 +1,7 @@
+# TODO: HARDCODED BACKEND - Backend configuration values are hardcoded, reducing flexibility
+# RECOMMENDATION: Use partial backend configuration with -backend-config flags during terraform init
+# Example: terraform init -backend-config="bucket=my-bucket" -backend-config="key=my-key"
+# This allows different backend configurations for dev/staging/prod environments
 terraform {
   backend "s3" {
     region  = "us-west-2"
