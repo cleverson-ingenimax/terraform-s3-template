@@ -14,6 +14,8 @@ variable "environment" {
   default     = "preview"
 }
 
+# TODO: UNUSED VARIABLE - This variable is defined but never used in the configuration.
+# RECOMMENDATION: Remove this variable or use it for a specific purpose in main.tf
 # Project name to help with resource organization
 variable "bucket_name" {
   description = "The name of the project"
@@ -22,6 +24,12 @@ variable "bucket_name" {
 }
 
 # Map of bucket configurations, each with a name and environment
+# TODO: ADD VALIDATION - Consider adding validation to ensure at least one bucket is provided
+# Example validation block:
+#   validation {
+#     condition     = length(var.buckets) > 0
+#     error_message = "At least one bucket configuration must be provided."
+#   }
 variable "buckets" {
   description = "A map of S3 bucket configurations"
   type = map(object({
